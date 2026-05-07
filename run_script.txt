@@ -1,0 +1,36 @@
+python train.py --train_root ./train_dataset --val_root ./validation_set --train_classes cat car chair horse --val_classes cat car chair horse --out_dir ./runs/4class --pretrained_backbone --use_source_head --amp
+
+python test.py \
+  --test_root ./test_set/deepfake \
+  --checkpoint ./runs/5class/best_auc.pt \
+  --out_dir ./test_results_3 \
+  --threshold 1e-3 \
+  --amp
+
+python train.py \
+  --train_root ./train_dataset \
+  --val_root ./validation_set \
+  --train_classes cat car chair horse \
+  --val_classes cat car chair horse \
+  --out_dir ./runs/4class_noaux_aug \
+  --pretrained_backbone \
+  --amp \
+  --epochs 85 \
+  --freeze_backbone_epochs 2 \
+  --resume ./runs/4class_noaux_aug/last.pt
+
+python train.py \
+  --train_root ./train_dataset \
+  --val_root ./validation_set \
+  --out_dir ./runs/5class \
+  --pretrained_backbone \
+  --epochs 10 \
+  --freeze_backbone_epochs 2 \
+
+python train.py \
+  --train_root ./train_dataset \
+  --val_root ./validation_set \
+  --out_dir ./runs/Dense_Fusion \
+  --pretrained_backbone \
+  --epochs 1 \
+  --amp
